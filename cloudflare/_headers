@@ -1,0 +1,17 @@
+# Chameleon (v1.59): security headers for every page and file the site serves (Cloudflare reads this file from the upload folder).
+# No script-src rule: the whole app is one inline script. What is here: the page may not be framed by other sites, plugins are
+# off, no <base> tricks, browsers do not guess content types, and the referrer stays short.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Content-Security-Policy: frame-ancestors 'none'; object-src 'none'; base-uri 'none'
+
+# v2.00: Chameleon Valley (the game in /valley/) is shown in a frame of the site's own Valley tab: it may be framed by this same site
+# only. The two rules above are detached for it and set again with 'self'; everything else keeps DENY.
+/valley/*
+  ! X-Frame-Options
+  ! Content-Security-Policy
+  X-Frame-Options: SAMEORIGIN
+  Content-Security-Policy: frame-ancestors 'self'; object-src 'none'; base-uri 'none'
